@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>راهنمای کامل سناریونویسی — آریا فتوحی</title>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+  :root{
+    --ink:#141a1f;
+    --paper:#f6f3ec;
+    --card:#ffffff;
+    --line:#e3ddce;
+    --muted:#6d7278;
+    --accent:#1f6f5c;
+    --accent-soft:#e8f1ec;
+    --highlight:#f0c04a;
+    --warn:#c0553f;
+    --warn-soft:#fbeee9;
+    --shadow:0 1px 2px rgba(20,26,31,.05), 0 12px 32px rgba(20,26,31,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Vazirmatn",system-ui,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.85;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+    padding:0 0 80px;
+  }
+  .wrap{max-width:780px;margin:0 auto;padding:0 22px}
+
+  /* header */
+  header{padding:64px 0 40px;text-align:center}
+  .kicker{
+    display:inline-block;font-size:13px;letter-spacing:.5px;color:var(--accent);
+    background:var(--accent-soft);padding:6px 14px;border-radius:100px;font-weight:600;margin-bottom:22px;
+  }
+  header h1{font-size:38px;font-weight:800;line-height:1.35;letter-spacing:-.5px;margin-bottom:16px}
+  header h1 .num{color:var(--accent)}
+  header p.lead{font-size:18px;color:var(--muted);max-width:540px;margin:0 auto}
+  .byline{margin-top:26px;font-size:14px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:8px}
+  .byline b{color:var(--ink);font-weight:700}
+  .byline .dot{width:4px;height:4px;border-radius:50%;background:var(--line)}
+  .handle{direction:ltr;display:inline-block;color:var(--accent);font-weight:700}
+
+  /* golden rule */
+  .rule{background:var(--ink);color:#fff;border-radius:18px;padding:28px 30px;margin:8px 0 20px;position:relative;overflow:hidden}
+  .rule::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:5px;background:var(--highlight)}
+  .rule .label{font-size:12px;letter-spacing:1px;color:var(--highlight);font-weight:700;margin-bottom:8px}
+  .rule p{font-size:19px;line-height:1.7}
+  .rule p b{color:var(--highlight);font-weight:800}
+
+  /* how-to-read strip */
+  .howread{
+    background:var(--accent-soft);border:1px solid #cfe3da;border-radius:14px;
+    padding:18px 22px;margin-bottom:46px;font-size:15px;color:#2f4f47;line-height:1.8;
+  }
+  .howread b{color:var(--accent)}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}
+  .legend span{display:flex;align-items:center;gap:7px;font-size:13.5px}
+  .chip{width:16px;height:16px;border-radius:5px;display:inline-block}
+  .chip.green{background:var(--accent-soft);border:1px solid var(--accent)}
+  .chip.amber{background:var(--highlight)}
+
+  /* template card */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 30px 34px;margin-bottom:26px;box-shadow:var(--shadow)}
+  .card-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
+  .card-num{font-size:15px;font-weight:800;color:#fff;background:var(--accent);min-width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transform:translateY(3px)}
+  .card h2{font-size:24px;font-weight:800;letter-spacing:-.3px;line-height:1.5}
+
+  .meta{padding-inline-start:48px;margin-bottom:20px}
+  .meta .row{font-size:15px;line-height:1.75;margin-bottom:6px}
+  .meta .row:last-child{margin-bottom:0}
+  .meta .k{font-weight:700;color:var(--accent)}
+  .why{
+    padding-inline-start:48px;margin-bottom:22px;font-size:15px;line-height:1.8;color:#3a4046;
+    background:var(--paper);border-radius:12px;padding:14px 16px;
+  }
+  .why .k{font-weight:800;color:var(--ink);display:block;margin-bottom:4px}
+
+  .block{margin-bottom:16px}
+  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.3px;color:var(--accent);margin-bottom:6px}
+  .block-body{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:16px;line-height:1.95}
+  .fill{color:var(--accent);background:var(--accent-soft);padding:1px 7px;border-radius:6px;font-weight:700;font-size:14.5px;white-space:nowrap}
+
+  /* fill guidance */
+  .guide{margin:10px 0 0;padding-inline-start:4px}
+  .guide li{list-style:none;font-size:14px;color:var(--muted);line-height:1.75;position:relative;padding-inline-start:20px;margin-bottom:5px}
+  .guide li::before{content:"↳";position:absolute;inset-inline-start:0;color:var(--accent);font-weight:700}
+  .guide li b{color:#3a4046;font-weight:700}
+
+  /* warning */
+  .warnbox{background:var(--warn-soft);border:1px solid #eeccc2;border-radius:12px;padding:13px 16px;margin-top:18px;font-size:14.5px;line-height:1.8;color:#5a2b1e}
+  .warnbox .k{font-weight:800;color:var(--warn);display:inline}
+
+  /* example */
+  .example{margin-top:18px}
+  .example .tag{color:var(--muted)}
+  .example-body{border-inline-start:3px solid var(--highlight);padding:4px 16px;font-size:16px;color:#3a4046;line-height:1.95}
+  .example-body .q{font-weight:700;color:var(--ink)}
+  .example-body .step{color:var(--muted)}
+  .example-body .ans{color:var(--accent);font-weight:700}
+
+  /* principles */
+  .principles{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .plist{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 26px 28px;box-shadow:var(--shadow)}
+  .plist h3{font-size:19px;font-weight:800;margin-bottom:18px}
+  .plist.do h3{color:var(--accent)}
+  .plist.dont h3{color:var(--warn)}
+  .plist ul{list-style:none}
+  .plist li{position:relative;padding-inline-start:26px;margin-bottom:15px;font-size:15px;line-height:1.65}
+  .plist li:last-child{margin-bottom:0}
+  .plist li::before{position:absolute;inset-inline-start:0;top:0;font-weight:800}
+  .plist.do li::before{content:"✓";color:var(--accent)}
+  .plist.dont li::before{content:"✕";color:var(--warn)}
+  .plist li b{font-weight:800;display:block;margin-bottom:2px}
+  .plist li span{font-size:13.5px;color:var(--muted);line-height:1.6}
+
+  .section-title{font-size:15px;font-weight:700;color:var(--muted);letter-spacing:.5px;margin:46px 0 22px;text-align:center}
+  .section-title .line{display:block;width:40px;height:3px;background:var(--highlight);border-radius:3px;margin:12px auto 0}
+
+  footer{text-align:center;margin-top:56px;padding-top:32px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  footer .name{font-size:17px;font-weight:800;color:var(--ink);margin-bottom:4px}
+
+  @media(max-width:640px){
+    body{font-size:16px}
+    header{padding:44px 0 30px}
+    header h1{font-size:28px}
+    .card{padding:24px 20px 26px}
+    .meta,.why,.example{padding-inline-start:0}
+    .why{padding:14px 16px}
+    .principles{grid-template-columns:1fr}
+    .rule{padding:24px 22px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="kicker">راهنمای کامل سناریونویسی</span>
+    <h1><span class="num">۵</span> قالب سناریو<br>که مخاطب رو تا آخر ویدیو نگه می‌داره</h1>
+    <p class="lead">این‌بار فقط قالب خالی نیست؛ برای هر قالب گفتم چطور کار می‌کنه، هر جای خالی رو چطور پر کنی، و کجا اشتباه می‌کنن.</p>
+    <div class="byline">
+      <b>آریا فتوحی</b><span class="dot"></span><span class="handle">@ariafotouhi</span>
+    </div>
+  </header>
+
+  <div class="rule">
+    <div class="label">مهم‌ترین قانون کل این فایل</div>
+    <p>هر سناریو سه بخش داره: هوک، بدنه، کال تو اکشن. ولی یه قانون بالای همه‌ست: <b>جوابو همون اول لو نده.</b> کاری کن مخاطب کنجکاو بمونه و پله‌پله برسه به جواب.</p>
+  </div>
+
+  <div class="howread">
+    <b>چطوری از این فایل استفاده کنی:</b> یه قالب رو انتخاب کن که به موضوعت می‌خوره، ساختارشو بخون، بعد جای خالی‌ها رو با محتوای خودت پر کن. زیر هر بخش نوشتم که دقیقاً چی توش بذاری.
+    <div class="legend">
+      <span><i class="chip green"></i> جای خالی که خودت پر می‌کنی</span>
+      <span><i class="chip amber"></i> لحظه‌ای که جوابو تحویل می‌دی</span>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:0">پنج قالب آماده<span class="line"></span></div>
+
+  <!-- ============ Template 1 ============ -->
+  <div class="card">
+    <div class="card-head"><span class="card-num">۱</span><h2>اشتباه رایج</h2></div>
+    <div class="meta">
+      <div class="row"><span class="k">کِی استفاده کن:</span> وقتی می‌خوای یه باور غلط یا عادت اشتباه رو اصلاح کنی.</div>
+    </div>
+    <div class="why">
+      <span class="k">چرا کار می‌کنه؟</span>
+      آدم‌ها وقتی می‌شنون «داری یه کارو اشتباه انجام می‌دی»، ناخودآگاه نگران می‌شن که نکنه خودشونم جزوشون باشن — و همین نگرانی نگهشون می‌داره تا بفهمن اون اشتباه چیه. تو جوابو تا وسط ویدیو نگه می‌داری، پس مجبورن بمونن.
+    </div>
+
+    <div class="block">
+      <span class="tag">هوک</span>
+      <div class="block-body">یه اشتباه توی <span class="fill">موضوع</span> هست که باعث میشه <span class="fill">نتیجهٔ بد</span>. احتمالاً تو هم داری انجامش می‌دی...</div>
+      <ul class="guide">
+        <li>توی <b>موضوع</b> دقیق باش، نه کلی — «سناریونویسی» بهتر از «تولید محتوا»ست.</li>
+        <li><b>نتیجهٔ بد</b> باید یه درد واقعی مخاطب باشه، نه چیز مبهم — «مخاطب وسط ویدیو ولش می‌کنه» بهتر از «ویدیوت خوب نمیشه»ست.</li>
+      </ul>
+    </div>
+    <div class="block">
+      <span class="tag">بدنه</span>
+      <div class="block-body">خیلی‌ها فکر می‌کنن <span class="fill">باور غلط رایج</span>. برای همین <span class="fill">کار اشتباهی که می‌کنن</span>. ولی مشکل اینجاست که <span class="fill">چرا جواب نمی‌ده</span>. کاری که باید بکنی اینه: <span class="fill">فقط یک راه‌حل درست</span>.</div>
+      <ul class="guide">
+        <li>اول باور غلط، بعد چرا اشتباهه، بعد راه‌حل — جوابو یهو نده.</li>
+        <li>فقط <b>یک</b> راه‌حل بده؛ اگه سه‌تا بدی، برگشتی به همون اشتباهی که داری آموزش می‌دی.</li>
+      </ul>
+    </div>
+    <div class="block">
+      <span class="tag">کال تو اکشن</span>
+      <div class="block-body"><span class="fill">کلمهٔ کلیدی</span> رو کامنت کن تا <span class="fill">هدیه</span> رو برات بفرستم.</div>
+    </div>
+
+    <div class="warnbox"><span class="k">اشتباه رایج تو این قالب:</span> خیلی‌ها هوکو می‌سازن ولی وسط بدنه ذوق‌زده می‌شن و سه‌تا اشتباه دیگه هم قاطیش می‌کنن. یه ویدیو = یه اشتباه.</div>
+
+    <div class="example">
+      <span class="tag">مثال</span>
+      <div class="example-body">«یه اشتباه توی گرفتن عکس محصول هست که باعث میشه حتی محصول خوبتم بی‌کیفیت دیده شه...»</div>
+    </div>
+  </div>
+
+  <!-- ============ Template 2 ============ -->
+  <div class="card">
+    <div class="card-head"><span class="card-num">۲</span><h2>چرای پلکانی</h2></div>
+    <div class="meta">
+      <div class="row"><span class="k">کِی استفاده کن:</span> وقتی می‌خوای مخاطبو با سؤال‌جواب قدم‌به‌قدم به یه جواب غیرمنتظره برسونی.</div>
+    </div>
+    <div class="why">
+      <span class="k">چرا کار می‌کنه؟</span>
+      هر بار که یه حدس رو رد می‌کنی («نه، این نیست...»)، مخاطب بیشتر کنجکاو می‌شه که «پس چیه؟». این کش‌اومدنِ کنجکاوی همون چیزیه که نگهش می‌داره — دقیقاً مثل یه معما.
+    </div>
+
+    <div class="block">
+      <span class="tag">هوک</span>
+      <div class="block-body">چرا <span class="fill">یه مشکل رایج مخاطب</span>؟</div>
+      <ul class="guide">
+        <li>مشکلی رو انتخاب کن که مخاطب <b>همین الان</b> داره باهاش دست‌وپنجه نرم می‌کنه، وگرنه کنجکاو نمی‌شه.</li>
+      </ul>
+    </div>
+    <div class="block">
+      <span class="tag">بدنه</span>
+      <div class="block-body">
+        چون <span class="fill">حدس اول</span>؟ نه، <span class="fill">ردش کن</span>...<br>
+        پس چون <span class="fill">حدس دوم</span>؟ نه، <span class="fill">ردش کن</span>...<br>
+        پس مشکل کجاست؟ <span class="fill">جواب اصلی</span>.
+      </div>
+      <ul class="guide">
+        <li>حدس‌ها باید همون چیزایی باشن که <b>خودِ مخاطب</b> اول به ذهنش می‌رسه؛ اون‌وقت بیشتر درگیر می‌شه.</li>
+        <li>جواب آخر باید تازه و غیرمنتظره باشه، نه چیزی که از اول معلوم بود.</li>
+      </ul>
+    </div>
+    <div class="block">
+      <span class="tag">کال تو اکشن</span>
+      <div class="block-body"><span class="fill">کلمهٔ کلیدی</span> رو کامنت کن تا <span class="fill">هدیه</span> رو بگیری.</div>
+    </div>
+
+    <div class="warnbox"><span class="k">اشتباه رایج تو این قالب:</span> حدس‌ها رو خیلی سریع رد نکن. اگه دو خطه بری سراغ جواب، کنجکاوی کش نمیاد. حداقل دو تا حدسِ اشتباه رد کن.</div>
+
+    <div class="example">
+      <span class="tag">مثال</span>
+      <div class="example-body">
+        <span class="q">چرا بعضی‌ها هر روز پست می‌ذارن ولی پیجشون تکون نمی‌خوره؟</span><br>
+        <span class="step">چون تعدادش کمه؟ نه، اتفاقاً زیادم می‌ذارن...</span><br>
+        <span class="step">پس چون کیفیت پایینه؟ نه، بعضی‌هاشون تمیزن...</span><br>
+        پس مشکل کجاست؟ <span class="ans">اینه که هیچ پستی یه دلیل روشن نمی‌ده که چرا باید بمونی و فالو کنی.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Template 3 ============ -->
+  <div class="card">
+    <div class="card-head"><span class="card-num">۳</span><h2>افسانه‌زدایی</h2></div>
+    <div class="meta">
+      <div class="row"><span class="k">کِی استفاده کن:</span> وقتی یه حرف رایج هست که همه قبولش دارن ولی اشتباهه، و می‌خوای خلافشو نشون بدی.</div>
+    </div>
+    <div class="why">
+      <span class="k">چرا کار می‌کنه؟</span>
+      وقتی یه چیزی رو که همه قبول دارن زیر سؤال می‌بری، مخاطب جا می‌خوره — و همون جاخوردن کنجکاوش می‌کنه که «یعنی چی؟ مگه میشه؟». این تضاد با باور رایج، توجهو قفل می‌کنه.
+    </div>
+
+    <div class="block">
+      <span class="tag">هوک</span>
+      <div class="block-body">همه می‌گن برای <span class="fill">هدف</span>، باید <span class="fill">کار رایج</span> رو بکنی. ولی این دقیقاً همون چیزیه که جلوتو گرفته...</div>
+      <ul class="guide">
+        <li><b>کار رایج</b> باید یه توصیهٔ کاملاً شناخته‌شده باشه؛ هرچی معروف‌تر، شوکِ خلافش بیشتر.</li>
+      </ul>
+    </div>
+    <div class="block">
+      <span class="tag">بدنه</span>
+      <div class="block-body"><span class="fill">چرا این حرف رایج اشتباه یا ناقصه</span>. حقیقت اینه که <span class="fill">واقعیت</span>. برای همینه که <span class="fill">مشکلی که مخاطب باهاش روبه‌روئه</span>. کاری که واقعاً جواب می‌ده: <span class="fill">راه درست</span>.</div>
+      <ul class="guide">
+        <li>حتماً <b>دلیل</b> بیار که چرا حرف رایج اشتباهه؛ صرفِ مخالفت بدون دلیل باورپذیر نیست.</li>
+      </ul>
+    </div>
+    <div class="block">
+      <span class="tag">کال تو اکشن</span>
+      <div class="block-body"><span class="fill">کلمهٔ کلیدی</span> رو کامنت کن تا <span class="fill">هدیه</span> رو بفرستم.</div>
+    </div>
+
+    <div class="warnbox"><span class="k">اشتباه رایج تو این قالب:</span> فقط نگو «این اشتباهه». اگه دلیل و جایگزین نده، مخاطب حس می‌کنه داری کل‌کل می‌کنی، نه آموزش.</div>
+
+    <div class="example">
+      <span class="tag">مثال</span>
+      <div class="example-body">«همه می‌گن برای رشد پیج باید روزی یه پست بذاری. ولی این دقیقاً همون چیزیه که داره خسته‌ت می‌کنه و نتیجه هم نمی‌گیری...»</div>
+    </div>
+  </div>
+
+  <!-- ============ Template 4 ============ -->
+  <div class="card">
+    <div class="card-head"><span class="card-num">۴</span><h2>قبل و بعد</h2></div>
+    <div class="meta">
+      <div class="row"><span class="k">کِی استفاده کن:</span> وقتی می‌خوای یه تغییر یا نتیجه رو نشون بدی و مخاطب دلش بخواد به اون نقطه برسه.</div>
+    </div>
+    <div class="why">
+      <span class="k">چرا کار می‌کنه؟</span>
+      آدم‌ها عاشق داستان تغییرن. وقتی می‌بینن یکی از نقطهٔ بد به نقطهٔ خوب رسیده، دلشون می‌خواد بدونن «چطوری؟» — و تو اون «چطوری» رو تا آخر نگه می‌داری تا بمونن.
+    </div>
+
+    <div class="block">
+      <span class="tag">هوک</span>
+      <div class="block-body"><span class="fill">چند وقت</span> پیش <span class="fill">وضعیت بد اولیه</span>. الان <span class="fill">وضعیت خوب فعلی</span>. و فقط یه چیزو عوض کردم...</div>
+      <ul class="guide">
+        <li>تضاد بین «قبل» و «بعد» رو واضح کن؛ هرچی فاصله‌شون بیشتر، جذاب‌تر.</li>
+        <li>«فقط یه چیزو عوض کردم» رو نگه دار — همین جمله کنجکاوی می‌سازه.</li>
+      </ul>
+    </div>
+    <div class="block">
+      <span class="tag">بدنه</span>
+      <div class="block-body">اولش فکر می‌کردم مشکل <span class="fill">حدس اشتباه</span> بود. ولی هرکاری کردم فرقی نکرد. تا وقتی فهمیدم مسئلهٔ اصلی <span class="fill">نکتهٔ کلیدی</span> بوده. از وقتی <span class="fill">کار درست</span> رو شروع کردم، <span class="fill">نتیجه</span>.</div>
+      <ul class="guide">
+        <li>واقعی باش؛ داستان اگه اغراق‌آمیز باشه، حس بی‌اعتمادی می‌سازه.</li>
+      </ul>
+    </div>
+    <div class="block">
+      <span class="tag">کال تو اکشن</span>
+      <div class="block-body"><span class="fill">کلمهٔ کلیدی</span> رو کامنت کن تا <span class="fill">هدیه</span> رو برات بفرستم.</div>
+    </div>
+
+    <div class="warnbox"><span class="k">اشتباه رایج تو این قالب:</span> نقطهٔ «بعد» رو اول لو نده. اگه همون اول بگی چیکار کردی، دیگه دلیلی برای موندن نمی‌مونه.</div>
+
+    <div class="example">
+      <span class="tag">مثال</span>
+      <div class="example-body">«سه ماه پیش کپشن‌هام هیچ کامنتی نمی‌گرفت. الان زیر هر پست بحث راه می‌افته. و فقط یه چیزو عوض کردم...»</div>
+    </div>
+  </div>
+
+  <!-- ============ Template 5 ============ -->
+  <div class="card">
+    <div class="card-head"><span class="card-num">۵</span><h2>این کارو نکن، اینو بکن</h2></div>
+    <div class="meta">
+      <div class="row"><span class="k">کِی استفاده کن:</span> وقتی می‌خوای سریع یه عادت اشتباه رو با نسخهٔ درستش مقایسه کنی.</div>
+    </div>
+    <div class="why">
+      <span class="k">چرا کار می‌کنه؟</span>
+      مقایسهٔ مستقیمِ «غلط در برابر درست» فهمو راحت می‌کنه و به مخاطب یه حسِ سریعِ «آهان، پس باید این‌جوری باشه» می‌ده. این قالب برای موضوع‌های ساده و کوتاه عالیه.
+    </div>
+
+    <div class="block">
+      <span class="tag">هوک</span>
+      <div class="block-body">اگه هنوز داری <span class="fill">کار اشتباه رایج</span> رو انجام می‌دی، داری <span class="fill">ضرری که می‌بینه</span> رو از دست می‌دی...</div>
+      <ul class="guide">
+        <li><b>کار اشتباه</b> باید چیزی باشه که خیلی از مخاطب‌ها همین الان دارن انجامش می‌دن.</li>
+      </ul>
+    </div>
+    <div class="block">
+      <span class="tag">بدنه</span>
+      <div class="block-body">بیشتر آدم‌ها <span class="fill">روش اشتباه</span> رو می‌رن، چون فکر می‌کنن <span class="fill">دلیل ظاهراً منطقی</span>. ولی نتیجه‌ش <span class="fill">مشکل</span> میشه. به‌جاش <span class="fill">روش درست</span>. فرقش اینه که <span class="fill">چرا روش درست جواب می‌ده</span>.</div>
+      <ul class="guide">
+        <li>حتماً بگو <b>چرا</b> روش درست بهتره؛ فقط گفتنِ «این‌جوری بکن» کافی نیست.</li>
+      </ul>
+    </div>
+    <div class="block">
+      <span class="tag">کال تو اکشن</span>
+      <div class="block-body"><span class="fill">کلمهٔ کلیدی</span> رو کامنت کن تا <span class="fill">هدیه</span> رو بگیری.</div>
+    </div>
+
+    <div class="warnbox"><span class="k">اشتباه رایج تو این قالب:</span> چند تا «نکن» رو پشت هم ردیف نکن. یه غلط، یه درست — همین کافیه که پیام روشن بمونه.</div>
+
+    <div class="example">
+      <span class="tag">مثال</span>
+      <div class="example-body">«اگه هنوز اول ویدیو داری خودتو معرفی می‌کنی، داری همون چند ثانیهٔ طلایی رو می‌سوزونی...»</div>
+    </div>
+  </div>
+
+  <!-- ============ Principles ============ -->
+  <div class="section-title">اصول کلی سناریونویسی<span class="line"></span></div>
+
+  <div class="principles">
+    <div class="plist do">
+      <h3>این‌ها رو رعایت کن</h3>
+      <ul>
+        <li><b>هوکو با آخر ویدیو جفت کن</b><span>هر چی هوک قول می‌ده، باید آخرش تحویل بدی؛ قول الکی اعتماد رو می‌شکنه.</span></li>
+        <li><b>توی هوک فقط کنجکاوی بساز</b><span>هوک قرار نیست جواب بده؛ فقط یه سؤال تو ذهن مخاطب می‌سازه.</span></li>
+        <li><b>فقط رو یک موضوع عمیق شو</b><span>یه موضوعِ خوب توضیح‌داده‌شده از ده تا نکتهٔ سطحی ارزشمندتره.</span></li>
+        <li><b>پله‌پله جلو ببر</b><span>با سؤال و جواب مخاطبو بکش جلو تا خودش به نتیجه برسه.</span></li>
+        <li><b>آخرش فقط یک درخواست</b><span>یه کار مشخص انجام‌دادنش راحت‌تره تا چند تا درخواست هم‌زمان.</span></li>
+        <li><b>با زبون خودِ مخاطب حرف بزن</b><span>انگار داری برای یه دوست تعریف می‌کنی، نه سخنرانی می‌کنی.</span></li>
+      </ul>
+    </div>
+    <div class="plist dont">
+      <h3>این‌ها رو نکن</h3>
+      <ul>
+        <li><b>جوابو اول لو نده</b><span>وقتی همون اول همه‌چی رو بگی، دیگه دلیلی برای موندن نمی‌مونه.</span></li>
+        <li><b>نکته‌ها رو پشت هم ردیف نکن</b><span>لیست بلند حس ارزش نمی‌ده؛ فقط مخاطبو خسته و گیج می‌کنه.</span></li>
+        <li><b>چند درخواست با هم نذار</b><span>لایک + فالو + ذخیره + ارسال با هم یعنی مخاطب هیچ‌کدومو انجام نمی‌ده.</span></li>
+        <li><b>با معرفی طولانی شروع نکن</b><span>چند ثانیهٔ اول طلاست؛ صرفِ معرفی خودت نکنش.</span></li>
+        <li><b>کلی و شعاری حرف نزن</b><span>«محتوای خوب بساز» چیزی یاد نمی‌ده؛ مشخص و عملی باش.</span></li>
+        <li><b>موضوعو شلوغ نکن</b><span>اطلاعات زیاد توی یه ویدیو، پیام اصلی رو گم می‌کنه.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    <div class="name">آریا فتوحی</div>
+    <div>آموزش تولید محتوا برای تازه‌کارها</div>
+    <div style="margin-top:6px"><span class="handle">@ariafotouhi</span></div>
+  </footer>
+
+</div>
+</body>
+</html>
